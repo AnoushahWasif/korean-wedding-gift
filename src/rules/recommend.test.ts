@@ -100,6 +100,9 @@ describe('personal circumstances', () => {
   it('a smaller gift received only lowers the bottom of the range', () => {
     expect(range({ closeness: 'close', received: 50_000 })).toEqual([50_000, 100_000, 200_000]);
   });
+  it('a tiny gift received never takes the range under the smallest customary amount', () => {
+    expect(range({ received: 10_000 })).toEqual([50_000, 100_000, 100_000]);
+  });
   it('a tight budget goes one customary amount down and reads as modest', () => {
     const result = recommend(answers({ circumstances: ['budget'] }));
     expect(result.amount).toBe(50_000);

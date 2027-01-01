@@ -139,7 +139,7 @@ export function recommend(answers: Answers): Recommendation {
 
   if (answers.received !== undefined) {
     move('received', Math.max(amount, answers.received), 'survey', ['gayeon2026']);
-    low = Math.min(low, answers.received);
+    low = Math.min(low, Math.max(answers.received, SMALLEST));
   }
   if (circumstances.includes('separateGift')) {
     low = Math.min(low, stepDown(low));
