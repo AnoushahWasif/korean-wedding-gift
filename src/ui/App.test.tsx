@@ -2,6 +2,7 @@ import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { LanguageProvider, pickMessages } from '../i18n';
 import { en, type Messages } from '../i18n/en';
+import { EMPTY_DRAFT } from '../rules/answers';
 import { App } from './App';
 import { parseWon } from './fields';
 import { isStale } from './storage';
@@ -141,6 +142,28 @@ describe('the result', () => {
     expect(within(steps).getByText('You’re not attending')).toBeVisible();
     expect(within(steps).getByText('−₩30,000')).toBeVisible();
     for (const link of within(steps).getAllByRole('link')) expect(link).toHaveAttribute('href', expect.stringMatching(/^https:/));
+  });
+});
+
+describe('a meal that costs more than the gift', () => {
+  const atAHotel = { ...EMPTY_DRAFT, relation: 'coworker', closeness: 'regular', attendance: 'meal', venue: 'hotel' };
+  const open = (draft: object) => {
+    window.sessionStorage.setItem('wedding-gift-answers', JSON.stringify(draft));
+    window.history.replaceState({ page: 6 }, '');
+    show();
+  };
+
+  it('is pointed out, until the amount covers it', async () => {
+    open(atAHotel);
+    expect(screen.getByText(/meals probably cost about ₩121,000/)).toBeVisible();
+    await press(/Upper end/);
+    expect(screen.queryByText(/meals probably cost/)).toBeNull();
+  });
+
+  it('is not pointed out when the law limits the gift', () => {
+    open({ ...atAHotel, circumstances: ['official'] });
+    expect(amount()).toBe('₩50,000');
+    expect(screen.queryByText(/go higher/)).toBeNull();
   });
 });
 

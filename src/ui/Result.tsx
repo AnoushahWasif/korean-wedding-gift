@@ -28,8 +28,8 @@ export function Result({ answers, result, chosen, onChoose, onEdit, onRestart }:
   const fifties = Math.floor(amount / 50_000);
   const tens = (amount % 50_000) / 10_000;
   const shortcuts = [['low', low], ['amount', result.amount], ['high', high]] as const;
-  const mealTooMuch = result.mealTotal !== undefined && result.mealTotal > amount;
-  const notes = result.notes.filter((note) => note !== 'mealCostsMore');
+  // Never next to a legal limit: it suggests giving more.
+  const mealCostsMore = limit === undefined && result.mealTotal !== undefined && result.mealTotal > amount;
 
   return (
     <div className="result">
@@ -127,8 +127,8 @@ export function Result({ answers, result, chosen, onChoose, onEdit, onRestart }:
 
       <section aria-labelledby="know-heading">
         <h2 id="know-heading">{text.know}</h2>
-        {mealTooMuch && <p>{text.mealCompare(won(Math.round((result.mealTotal ?? 0) / 1000) * 1000), won(amount))}</p>}
-        {notes.map((note) => <p key={note}>{text.notesText[note]}</p>)}
+        {mealCostsMore && <p>{text.mealCompare(won(Math.round((result.mealTotal ?? 0) / 1000) * 1000), won(amount))}</p>}
+        {result.notes.map((note) => <p key={note}>{text.notesText[note]}</p>)}
         <h3>{text.change}</h3>
         <p>{text.changeText}</p>
       </section>

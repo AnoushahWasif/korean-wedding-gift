@@ -47,7 +47,7 @@ npm run e2e         # the built page, phone and desktop
 
 Last run, 2 January 2027:
 
-- 82 unit tests pass. One goes through all 102,060 combinations of the choices with three party sizes and three venues, and checks that the range is in order and the steps add up.
+- 83 unit tests pass. One goes through all 102,060 combinations of the choices with three party sizes and three venues, and checks that the range is in order and the steps add up.
 - Seven of them compare the result with the survey it came from.
 - 8 browser tests pass in Chrome: four, each at phone and desktop size, including accessibility checks with axe, keyboard use and a 320 px screen.
 

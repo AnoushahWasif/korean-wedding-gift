@@ -75,7 +75,7 @@ export interface Messages {
     noChange: string;
     evidence: Record<Evidence, string>;
     know: string;
-    notesText: Record<Exclude<NoteId, 'mealCostsMore'>, string>;
+    notesText: Record<NoteId, string>;
     mealCompare: (total: string, gift: string) => string;
     change: string;
     changeText: string;
