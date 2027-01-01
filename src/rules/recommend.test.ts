@@ -74,10 +74,6 @@ describe('the meal', () => {
   it('a cheap meal never lowers the amount', () => {
     expect(recommend(answers({ venue: 'price', mealPrice: 10_000 })).amount).toBe(100_000);
   });
-  it('says so when the meal probably costs more than the gift', () => {
-    expect(recommend(answers({ venue: 'hotel' })).notes).toContain('mealCostsMore');
-    expect(recommend(answers({ region: 'seoul' })).notes).not.toContain('mealCostsMore');
-  });
   it.each(['envelope', 'ceremony'] as const)('%s: party size and venue change nothing', (attendance) => {
     expect(range({ attendance, adults: 4, children: 2, venue: 'hotel', region: 'gangnam' })).toEqual(range({ attendance }));
     expect(recommend(answers({ attendance, adults: 4 })).mealTotal).toBeUndefined();

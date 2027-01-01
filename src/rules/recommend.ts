@@ -34,7 +34,7 @@ export interface Step {
   sources: SourceId[];
 }
 
-export type NoteId = 'mealCostsMore' | 'southeastReturn' | 'jejuSeparate' | 'officialLimit';
+export type NoteId = 'southeastReturn' | 'jejuSeparate' | 'officialLimit';
 export type Tone = 'modest' | 'typical' | 'generous';
 
 export interface Recommendation {
@@ -159,7 +159,6 @@ export function recommend(answers: Answers): Recommendation {
     notes.push('officialLimit');
   }
 
-  if (mealTotal !== undefined && mealTotal > amount) notes.push('mealCostsMore');
   if (attendance !== 'envelope') {
     if (answers.region === 'southeastCity' || answers.region === 'gyeongsang') notes.push('southeastReturn');
     if (answers.region === 'jeju') notes.push('jejuSeparate');
