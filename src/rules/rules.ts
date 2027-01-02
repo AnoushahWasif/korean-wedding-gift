@@ -55,10 +55,10 @@ export const BASES: Record<Relation, Record<Closeness, Base>> = {
     veryClose: base(150_000, 100_000, 200_000, 'judgement', 'incruit2025', 'boss2012'),
   },
   junior: {
-    distant: base(80_000, 50_000, 100_000, 'judgement', 'incruit2025'),
-    regular: base(100_000, 50_000, 200_000, 'judgement', 'incruit2025'),
-    close: base(120_000, 100_000, 200_000, 'judgement', 'incruit2025'),
-    veryClose: base(150_000, 100_000, 200_000, 'judgement', 'incruit2025'),
+    distant: base(80_000, 50_000, 100_000, 'judgement', 'incruit2025', 'guide2026'),
+    regular: base(100_000, 100_000, 200_000, 'judgement', 'incruit2025', 'guide2026'),
+    close: base(120_000, 100_000, 200_000, 'judgement', 'incruit2025', 'guide2026'),
+    veryClose: base(150_000, 100_000, 200_000, 'judgement', 'incruit2025', 'guide2026'),
   },
   // Korean kinship counts steps: siblings are 2, nieces, nephews, aunts and uncles are 3, first cousins are 4.
   closeFamily: {
@@ -89,33 +89,37 @@ export const ORDINARY_MEAL = 60_000;
 
 /**
  * Share of a dearer meal's extra cost that guests pass on. Hotels raise the average answer by 10,000 won (Shinhan)
- * to about 21,500 won (Chosun, estimated from its shares), for a meal about 61,000 won above ordinary.
+ * to about 21,500 won (Chosun, estimated from its shares), for a meal about 60,000 won above ordinary.
  */
 export const MEAL_PASS_THROUGH = 0.35;
 
 interface MealPrice {
   hall: number;
   hotel: number;
-  source: SourceId;
+  hotelSource: SourceId;
 }
 
-const meal = (hall: number, hotel: number, source: SourceId): MealPrice => ({ hall, hotel, source });
+/** Hotels in the capital mostly serve course meals, and that price is published. */
+const capital = (hall: number): MealPrice => ({ hall, hotel: 120_000, hotelSource: 'mealCourse2026' });
+/** Outside it, only the whole cost per guest is published, so the meal is at most this. */
+const outside = (hall: number): MealPrice => ({ hall, hotel: 68_000, hotelSource: 'mealHotel2026' });
 
-export const HOTEL_SOURCE: SourceId = 'mealHotel2026';
+/** Medians from one month of contracts. Where an answer covers several areas, the average of their medians. */
+export const HALL_SOURCE: SourceId = 'mealRegions2026';
 export const MEALS: Record<Region, MealPrice> = {
-  // Hotel prices were published for the capital area and the rest only. An unknown region takes the dearer one.
-  unknown: meal(60_000, 121_000, 'mealMedian2026'),
-  gangnam: meal(88_000, 121_000, 'mealGangnam2026'),
-  seoul: meal(80_000, 121_000, 'mealMedian2026'),
-  gyeonggi: meal(62_000, 121_000, 'mealMedian2026'),
-  southeastCity: meal(52_000, 68_000, 'mealCities2026'),
-  otherCity: meal(52_000, 68_000, 'mealCities2026'),
-  gyeongsang: meal(60_000, 68_000, 'mealMedian2026'),
-  jeju: meal(60_000, 68_000, 'mealMedian2026'),
-  elsewhere: meal(60_000, 68_000, 'mealMedian2026'),
+  unknown: { hall: ORDINARY_MEAL, hotel: 119_000, hotelSource: 'mealCourse2026' },
+  gangnam: capital(88_000),
+  seoul: capital(75_000),
+  gyeonggi: capital(65_000),
+  incheon: capital(53_000),
+  southeastCity: outside(53_000),
+  otherCity: outside(53_000),
+  gyeongsang: outside(45_000),
+  jeju: outside(42_000),
+  elsewhere: outside(55_000),
 };
 
-/** No source gives a child's price, so half an adult's is a guess. */
+/** Half is often quoted for young children. Venues differ, and some charge school-age children the full price. */
 export const CHILD_MEAL_SHARE = 0.5;
 
 /** Cash limit for a work-related gift to a public official, teacher or journalist. */
