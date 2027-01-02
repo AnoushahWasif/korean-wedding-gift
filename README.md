@@ -23,7 +23,7 @@ It is a guide. Families, workplaces and generations differ, and amounts keep ris
 - ₩100,000 is the most common answer for a guest who attends. In 2023, 65% said ₩50,000 for a coworker they weren't close to; in 2025, 60% said ₩100,000 for one they only work with.
 - ₩50,000 is the most common answer for an envelope without attending.
 - A hotel raises the average by ₩10,000 to ₩20,000, but most people still say ₩100,000.
-- No survey says how much to add for a partner. The page adds the price of their meal and says that's a judgement.
+- No survey says how much to add for a partner. The page adds the price of their meal and says that's a judgement. Korean guides suggest similar totals.
 
 All findings and links are in [docs/RESEARCH.md](docs/RESEARCH.md). The calculation is explained in [docs/ALGORITHM.md](docs/ALGORITHM.md).
 
@@ -47,8 +47,8 @@ npm run e2e         # the built page, phone and desktop
 
 Last run, 2 January 2027:
 
-- 83 unit tests pass. One goes through all 102,060 combinations of the choices with three party sizes and three venues, and checks that the range is in order and the steps add up.
-- Seven of them compare the result with the survey it came from.
+- 89 unit tests pass. One goes through all 113,400 combinations of the choices with three party sizes and three venues, and checks that the range is in order and the steps add up.
+- Seven of them compare the result with the survey it came from, and six with a Korean guide where no survey exists.
 - 8 browser tests pass in Chrome: four, each at phone and desktop size, including accessibility checks with axe, keyboard use and a 320 px screen.
 
 Not tested in Safari or Firefox, or on a real phone.
@@ -67,7 +67,7 @@ React, TypeScript, Vite, Vitest and Playwright. More in [docs/ARCHITECTURE.md](d
 ## Limitations
 
 - Most sources are news reports of a survey, without its method or raw data.
-- Amounts for relatives rest on one survey of about 400 people in 2023. Amounts for managers lean on one from 2012, and "someone I manage" is a guess.
+- Amounts for relatives rest on one survey of about 400 people in 2023. Amounts for managers lean on one from 2012, and "someone I manage" on two guides.
 - Companions and children are priced by judgement.
 - No Korean speaker has reviewed it yet.
 
