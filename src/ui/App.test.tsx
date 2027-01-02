@@ -155,7 +155,7 @@ describe('a meal that costs more than the gift', () => {
 
   it('is pointed out, until the amount covers it', async () => {
     open(atAHotel);
-    expect(screen.getByText(/meals probably cost about ₩121,000/)).toBeVisible();
+    expect(screen.getByText(/meals probably cost about ₩119,000/)).toBeVisible();
     await press(/Upper end/);
     expect(screen.queryByText(/meals probably cost/)).toBeNull();
   });

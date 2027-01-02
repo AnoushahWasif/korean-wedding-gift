@@ -46,6 +46,22 @@ describe('agrees with what the surveys found', () => {
   });
 });
 
+// Wedding Note's guide for guests, September 2026. Opinion, so this only checks the page isn't far from it.
+describe('stays close to a Korean guide where no survey exists', () => {
+  it.each([
+    ['a couple, for a coworker', { adults: 2 }, 100_000, 150_000],
+    ['a couple, for a coworker who is a friend', { closeness: 'close', adults: 2 }, 150_000, 200_000],
+    ['a couple, for a close friend', { relation: 'friend', closeness: 'close', adults: 2 }, 200_000, 200_000],
+    ['a manager, for someone on the team', { relation: 'junior' }, 100_000, 200_000],
+    ['a manager who sends an envelope', { relation: 'junior', attendance: 'envelope' }, 50_000, 100_000],
+    ['a cousin, envelope only', { relation: 'extendedFamily', attendance: 'envelope' }, 100_000, 300_000],
+  ] as const)('%s', (_, changes, low, high) => {
+    const { amount } = recommend(answers(changes));
+    expect(amount).toBeGreaterThanOrEqual(low);
+    expect(amount).toBeLessThanOrEqual(high);
+  });
+});
+
 describe('closeness and contact', () => {
   it.each([
     ['close', 'rarely', 'regular'],
@@ -158,7 +174,7 @@ describe('the explanation', () => {
   });
 });
 
-/** Every combination of the choices, with a few sizes of party: about 90,000 cases. */
+/** Every combination of the choices, with a few sizes of party: about 113,000 cases. */
 function* everyCase(): Generator<Answers> {
   const parties = [{ adults: 1, children: 0 }, { adults: 2, children: 1 }, { adults: 6, children: 6 }];
   const venues = [{ venue: 'unknown' }, { venue: 'hotel' }, { venue: 'price', mealPrice: 300_000 }] as const;
@@ -185,7 +201,7 @@ describe('every combination of answers', () => {
       if (!customary || !(low <= amount && amount <= high) || !chained || steps.at(-1)?.after !== amount) broken.push(input);
     }
     expect(broken.slice(0, 3)).toEqual([]);
-    expect(count).toBeGreaterThan(90_000);
+    expect(count).toBe(113_400);
   });
 
   it('never goes down when the guest is closer, or the meal is dearer, or the party is bigger', () => {

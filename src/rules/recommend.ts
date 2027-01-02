@@ -3,7 +3,7 @@ import {
   BASES,
   CHILD_MEAL_SHARE,
   CUSTOMARY,
-  HOTEL_SOURCE,
+  HALL_SOURCE,
   MEALS,
   MEAL_PASS_THROUGH,
   NOT_ATTENDING,
@@ -81,8 +81,8 @@ export function toneOf(amount: number, benchmark: number): Tone {
 function mealFor({ venue, region, mealPrice }: Answers): { price: number; evidence: Evidence; sources: SourceId[] } {
   if (venue === 'price' && mealPrice !== undefined) return { price: mealPrice, evidence: 'derived', sources: [] };
   const local = MEALS[region];
-  if (venue === 'hotel') return { price: local.hotel, evidence: 'derived', sources: [HOTEL_SOURCE] };
-  return { price: local.hall, evidence: 'derived', sources: [local.source] };
+  if (venue === 'hotel') return { price: local.hotel, evidence: 'derived', sources: [local.hotelSource] };
+  return { price: local.hall, evidence: 'derived', sources: [HALL_SOURCE] };
 }
 
 export function recommend(answers: Answers): Recommendation {
@@ -128,7 +128,7 @@ export function recommend(answers: Answers): Recommendation {
       const perGuest = isFamily(relation) ? meal.price : Math.max(meal.price, amount);
       low += extraMeals;
       high += guests * perGuest + answers.children * CHILD_MEAL_SHARE * meal.price;
-      move('companions', amount + extraMeals, 'judgement', ['kbCard2023', 'gayeon2026', ...meal.sources]);
+      move('companions', amount + extraMeals, 'judgement', ['kbCard2023', 'guide2026', ...meal.sources]);
     }
   }
 

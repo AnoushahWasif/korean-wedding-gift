@@ -18,10 +18,10 @@ export const SOURCES = {
     kind: 'survey',
   },
   kbCard2023: {
-    publisher: 'Newsis, reporting KB Kookmin Card',
-    title: "'친한 사이'와 '아는 사이' 평균 축의금 얼마 차이 날까",
-    published: '2023-10-29',
-    url: 'https://www.newsis.com/view/NISX20231027_0002499689',
+    publisher: 'Kookmin Ilbo, reporting KB Kookmin Card',
+    title: '축의금 얼마나 낼까?…“그냥 지인 8만원, 친한 사이 17만원”',
+    published: '2023-10-26',
+    url: 'https://www.kmib.co.kr/article/view.asp?arcid=0018805149&code=61121111&sid1=soc&cp=du1',
     kind: 'survey',
   },
   shinhan2024: {
@@ -59,25 +59,18 @@ export const SOURCES = {
     url: 'https://www.hankyung.com/article/2026051450347',
     kind: 'transactions',
   },
-  mealMedian2026: {
-    publisher: 'Financial News, reporting the Korea Consumer Agency',
-    title: '예식장·스드메 비용 2100만원 돌파…1년 새 166만원↑',
-    published: '2026-10-12',
-    url: 'https://www.fnnews.com/news/202610120606031746',
+  mealRegions2026: {
+    publisher: 'Wedding Note, tabulating Korea Consumer Agency contracts',
+    title: '웨딩홀 가격 2026: 식대·대관료 시세와 계약 통계',
+    published: '2027-01-01',
+    url: 'https://www.weddingnote.co.kr/guide/wedding-hall-price-report',
     kind: 'prices',
   },
-  mealCities2026: {
-    publisher: 'Digital Times',
-    title: '[THE FINANCE] 평균 14만원… 2030이 4050보다 축의금 더 많이낸다',
-    published: '2026-05-27',
-    url: 'https://v.daum.net/v/20260527054715447',
-    kind: 'prices',
-  },
-  mealGangnam2026: {
-    publisher: 'Seoul Shinmun, reporting the Korea Consumer Agency',
-    title: '“뷔페 비싼데 축의금 15만원 냈으면”…',
-    published: '2026-06-11',
-    url: 'https://www.seoul.co.kr/news/society/2026/06/11/20260611500016',
+  mealCourse2026: {
+    publisher: 'Segye Ilbo, reporting the Korea Consumer Agency',
+    title: '축의금 10만원, 밥값도 안 된다?…식대 12만원 뒤에 숨은 숫자',
+    published: '2026-10-21',
+    url: 'https://www.segye.com/newsView/20261021502248',
     kind: 'prices',
   },
   mealHotel2026: {
@@ -101,12 +94,19 @@ export const SOURCES = {
     url: 'https://view.asiae.co.kr/article/2026091914230461891',
     kind: 'custom',
   },
-  jeju2025: {
-    publisher: 'Jeinuri, by Jin Gwan-hun',
-    title: "이제는 보기 힘든 '가문잔치'",
-    published: '2025-07-21',
-    url: 'https://www.jnuri.net/mobile/article.html?no=64364',
+  jeju2021: {
+    publisher: 'OhmyNews, by Hwang Ui-bong',
+    title: '제주에서 경조사 가기 전 반드시 알아야 할 것들',
+    published: '2021-09-03',
+    url: 'https://www.ohmynews.com/NWS_Web/View/at_pg.aspx?CNTN_CD=A0002771353',
     kind: 'custom',
+  },
+  guide2026: {
+    publisher: 'Wedding Note',
+    title: '결혼식 축의금 얼마? 참석 10만원·불참 5만원, 관계별 기준',
+    published: '2026-09-29',
+    url: 'https://www.weddingnote.co.kr/guide/gift-money-amount',
+    kind: 'guide',
   },
   numbers2006: {
     publisher: 'Maeil Shinmun',
@@ -122,7 +122,7 @@ export interface Source {
   title: string;
   published: string;
   url: string;
-  kind: 'survey' | 'transactions' | 'prices' | 'law' | 'custom';
+  kind: 'survey' | 'transactions' | 'prices' | 'law' | 'custom' | 'guide';
 }
 
 export type SourceId = keyof typeof SOURCES;

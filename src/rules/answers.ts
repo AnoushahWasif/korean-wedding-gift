@@ -7,6 +7,7 @@ export const REGIONS = [
   'gangnam',
   'seoul',
   'gyeonggi',
+  'incheon',
   'southeastCity',
   'otherCity',
   'gyeongsang',
